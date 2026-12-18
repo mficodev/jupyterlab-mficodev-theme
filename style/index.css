@@ -1,12 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Montserrat:wght@800&display=swap');
 @import url('./variables.css');
 
-/* Set the default typography for monospace elements */
-tt,
-code,
-kbd,
-samp,
-pre {
-  font-family: var(--jp-code-font-family);
-  font-size: var(--jp-code-font-size);
-  line-height: var(--jp-code-line-height);
+/* ============================================================
+   MFICO.dev Theme für JupyterLab 4
+   Farben: Nachtblau #16243D · Orange #EF792F · Gold #FFC800
+   ============================================================ */
+
+:root {
+  /* ── Layout: Nachtblau-Töne ── */
+  --jp-layout-color0: #16243D;
+  --jp-layout-color1: #1B2B4A;
+  --jp-layout-color2: #223558;
+  --jp-layout-color3: #2A4066;
+
+  /* ── Rahmen ── */
+  --jp-border-color0: #2E4468;
+  --jp-border-color1: #263B5E;
+  --jp-border-color2: #1F3152;
+  --jp-border-color3: #16243D;
+
+  /* ── Text: Weiß / Hellgrau ── */
+  --jp-ui-font-color0: #FFFFFF;
+  --jp-ui-font-color1: #B8C4D9;
+  --jp-ui-font-color2: #8494B3;
+  --jp-ui-font-color3: #5A6B8C;
+  --jp-ui-inverse-font-color0: #16243D;
+
+  /* ── Icons ── */
+  --jp-icon0: #5A6B8C;
+  --jp-icon1: #8494B3;
+  --jp-icon2: #B8C4D9;
+  --jp-icon3: #FFFFFF;
+
+  /* ── Brand: Orange → Gold ── */
+  --jp-brand-color0: #EF792F;
+  --jp-brand-color1: #FFC800;
+  --jp-brand-color2: #FF9A4D;
+  --jp-brand-color3: #FFDF7A;
+  --jp-accent-color0: #FFC800;
+  --jp-accent-color1: #EF792F;
+  --jp-accent-color2: #FFDF7A;
+  --jp-accent-color3: #FF9A4D;
+
+  /* ── Statusfarben (abgestimmt auf die Marke) ── */
+  --jp-success-color0: #4CAF7D;
+  --jp-success-color1: #7BC9A3;
+  --jp-info-color0: #58A6FF;
+  --jp-info-color1: #8CC2FF;
+  --jp-warn-color0: #FFC800;
+  --jp-warn-color1: #FFDF7A;
+  --jp-error-color0: #E5484D;
+  --jp-error-color1: #FF7B80;
+
+  /* ── Typografie ── */
+  --jp-ui-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --jp-code-font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --jp-editor-font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  --jp-mirror-editor-font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  --jp-code-font-size: 14px;
+  --jp-code-line-height: 1.6;
+
+  /* ── Zellen ── */
+  --jp-cell-editor-background: #1B2B4A;
+  --jp-cell-editor-border-color: #2E4468;
+  --jp-cell-editor-active-background: #1B2B4A;
+  --jp-cell-editor-active-border-color: #EF792F;
+  --jp-cell-prompt-width: 64px;
+
+  /* ── Scrollbars & Dialog ── */
+  --jp-scrollbar-background-color: #16243D;
+  --jp-scrollbar-thumb-color: rgba(239, 121, 47, 0.4);
+  --jp-scrollbar-hover-thumb-color: rgba(255, 200, 0, 0.6);
+  --jp-dialog-background: rgba(10, 17, 30, 0.75);
+
+  /* ── Menüs ── */
+  --jp-menu-item-background: #1B2B4A;
+  --jp-menu-item-bg-hover: #223558;
+  --jp-private-menu-background: #1B2B4A;
+}
+
+/* ── Aktiver Tab: Orange-Gold-Verlauf als Unterkante ── */
+.lm-TabBar .lm-TabBar-tab.lm-mod-current {
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, #EF792F, #FFC800) 1;
+}
+
+/* ── Ausgewählte Zelle: dezenter Neon-Glow ── */
+.jp-Cell.jp-mod-selected .jp-InputArea-editor,
+.jp-Cell.jp-mod-active .jp-InputArea-editor {
+  box-shadow: 0 0 6px rgba(239, 121, 47, 0.35);
+}
+
+/* ── Notebook-Auswahl (Mehrfachselektion) ── */
+.jp-Notebook .jp-Cell.jp-mod-selected {
+  background: rgba(239, 121, 47, 0.06);
+}
+
+/* ── Output-Bereiche leicht abheben ── */
+.jp-Cell .jp-CellOutputWrapper {
+  border-left: 2px solid rgba(239, 121, 47, 0.25);
+}
+
+/* ── Buttons: Brand-Farben ── */
+.jp-ButtonMod .lm-Button,
+button.mod-active:not(.jp-mod-minimal) {
+  --brand: #EF792F;
+}
+
+/* ── Focus-Ring in Orange statt Blau ── */
+.lm-Button:focus-visible,
+.jp-InputArea-editor:focus-within {
+  outline: 1px solid rgba(239, 121, 47, 0.6);
+}
+
+/* ── Command Palette ── */
+.jp-CommandPalette .jp-CommandPalette-item.jp-mod-active {
+  background: linear-gradient(90deg, rgba(239, 121, 47, 0.18), rgba(255, 200, 0, 0.10));
+}
+
+/* ── Titel/Dialog-Überschriften: Montserrat ExtraBold ── */
+.jp-Dialog-header,
+.lm-DockPanel-tabBar .lm-DockPanel-tabBar-tab {
+  font-family: 'Montserrat', 'Inter', sans-serif;
+}
+.jp-Dialog-header {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* ── Selection-Highlight in der UI ── */
+::selection {
+  background: rgba(239, 121, 47, 0.45);
+  color: #FFFFFF;
+}
+
+/* ============================================================
+   Code-Highlighting (CodeMirror / JupyterLab 4 Tokens)
+   Palette: Nachtblau-Grund · Orange #EF792F · Gold #FFC800
+   ============================================================ */
+
+.cm-s-jupyter .cm-content {
+  color: #DDE6F2;              /* Basiscode: helles Blau-Weiß */
+}
+
+/* Keywords (if, for, def, import …): kräftiges Orange */
+.cm-s-jupyter .cm-keyword {
+  color: #EF792F;
+  font-weight: 600;
+}
+
+/* Funktions-/Klassennamen: Gold */
+.cm-s-jupyter .cm-def,
+.cm-s-jupyter .cm-variable-2 {
+  color: #FFC800;
+}
+
+/* Strings: warmes Grün-Gold, damit sie nicht mit Keywords konkurrieren */
+.cm-s-jupyter .cm-string,
+.cm-s-jupyter .cm-string-2 {
+  color: #A3D98A;
+}
+
+/* Zahlen: helles Orange */
+.cm-s-jupyter .cm-number,
+.cm-s-jupyter .cm-atom {
+  color: #FF9A4D;
+}
+
+/* Kommentare: gedämpftes Hellgrau aus dem Branding */
+.cm-s-jupyter .cm-comment {
+  color: #5A6B8C;
+  font-style: italic;
+}
+
+/* Operatoren: Weiß */
+.cm-s-jupyter .cm-operator {
+  color: #FFFFFF;
+}
+
+/* Builtins / Types: Teal, als ruhiger Kontrast */
+.cm-s-jupyter .cm-builtin,
+.cm-s-jupyter .cm-type {
+  color: #6FD3C7;
+}
+
+/* Meta / Präprozessor-Statements */
+.cm-s-jupyter .cm-meta {
+  color: #8494B3;
+}
+
+/* property / attribute (JSON, HTML …) */
+.cm-s-jupyter .cm-property,
+.cm-s-jupyter .cm-attribute {
+  color: #8CC2FF;
+}
+
+/* Fehlerhafte Syntax: Fehlerrot + Unterstreichung */
+.cm-s-jupyter .cm-invalidchar {
+  color: #FF7B80;
+}
+
+/* Aktive Zeile im Editor: sanfter Nachtblau-Anhub */
+.cm-s-jupyter .cm-activeLine {
+  background: rgba(255, 255, 255, 0.03);
+}
+.cm-s-jupyter .cm-activeLineGutter {
+  background: rgba(239, 121, 47, 0.08);
+}
+
+/* Current-matching-bracket: gold-gerahmt */
+.cm-s-jupyter .cm-matchingBracket {
+  outline: 1px solid rgba(255, 200, 0, 0.5);
+}
+
+/* Textauswahl im Editor: Brand-Orange */
+.cm-s-jupyter .cm-selectionBackground,
+.cm-s-jupyter ::selection {
+  background: rgba(239, 121, 47, 0.35) !important;
+}
+
+/* ── Pygments-Klassen (Markdown-Codeblöcke, Tracebacks) ── */
+.rendered_html pre,
+.rendered_html code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+.rendered_html .highlight .k  { color: #EF792F; font-weight: 600; }  /* Keyword */
+.rendered_html .highlight .kd { color: #EF792F; }                    /* Declaration */
+.rendered_html .highlight .nf { color: #FFC800; }                    /* Function name */
+.rendered_html .highlight .nb { color: #6FD3C7; }                    /* Builtin */
+.rendered_html .highlight .s  { color: #A3D98A; }                    /* String */
+.rendered_html .highlight .s1,
+.rendered_html .highlight .s2 { color: #A3D98A; }                    /* Strings */
+.rendered_html .highlight .mi { color: #FF9A4D; }                    /* Number integer */
+.rendered_html .highlight .mf,
+.rendered_html .highlight .mh { color: #FF9A4D; }                    /* Number float/hex */
+.rendered_html .highlight .c1,
+.rendered_html .highlight .ch,
+.rendered_html .highlight .cm { color: #5A6B8C; font-style: italic; }/* Comment */
+.rendered_html .highlight .o  { color: #FFFFFF; }                    /* Operator */
+.rendered_html .highlight .cp { color: #8494B3; }                    /* Preprocessor */
+.rendered_html .highlight .n  { color: #DDE6F2; }                    /* Name */
+.rendered_html .highlight .bp { color: #6FD3C7; }                    /* Builtin pseudo */
+.rendered_html .highlight .err { color: #FF7B80; }
+
+/* Tracebacks im Output: Fehler rot, alles in Mono */
+.jp-RenderedText pre {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
 }
