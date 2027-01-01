@@ -3,10 +3,17 @@
 
 /* ============================================================
    MFICO.dev Theme für JupyterLab 4
-   Farben: Nachtblau #16243D · Orange #EF792F · Gold #FFC800
+   Farben: Nachtblau #16243D · Orange #ef792f · Gold #ffc800
    ============================================================ */
 
 :root {
+  /* ── Vordergrund-/Markdown-Text ── */
+  --jp-content-font-color0: #fff;
+  --jp-content-font-color1: #dde6f2;
+  --jp-content-font-color2: #b8c4d9;
+  --jp-content-font-color3: #8494b3;
+  --jp-content-link-color: #8cc2ff;
+
   /* ── Layout: Nachtblau-Töne ── */
   --jp-layout-color0: #16243d;
   --jp-layout-color1: #1b2b4a;
@@ -33,12 +40,12 @@
   --jp-icon3: #fff;
 
   /* ── Brand: Orange → Gold ── */
-  --jp-brand-color0: #ef792f;
-  --jp-brand-color1: #ffc800;
+  --jp-brand-color0: #ffc800;
+  --jp-brand-color1: #ef792f;
   --jp-brand-color2: #ff9a4d;
   --jp-brand-color3: #ffdf7a;
-  --jp-accent-color0: #ffc800;
-  --jp-accent-color1: #ef792f;
+  --jp-accent-color0: #ef792f;
+  --jp-accent-color1: #ffc800;
   --jp-accent-color2: #ffdf7a;
   --jp-accent-color3: #ff9a4d;
 
@@ -47,7 +54,7 @@
   --jp-success-color1: #7bc9a3;
   --jp-info-color0: #58a6ff;
   --jp-info-color1: #8cc2ff;
-  --jp-warn-color0: #ffc800;
+  --jp-warn-color0: #ef792f;
   --jp-warn-color1: #ffdf7a;
   --jp-error-color0: #e5484d;
   --jp-error-color1: #ff7b80;
@@ -66,13 +73,13 @@
   --jp-cell-editor-background: #1b2b4a;
   --jp-cell-editor-border-color: #2e4468;
   --jp-cell-editor-active-background: #1b2b4a;
-  --jp-cell-editor-active-border-color: #ef792f;
+  --jp-cell-editor-active-border-color: #ffc800;
   --jp-cell-prompt-width: 64px;
 
   /* ── Scrollbars & Dialog ── */
   --jp-scrollbar-background-color: #16243d;
-  --jp-scrollbar-thumb-color: rgba(239, 121, 47, 0.4);
-  --jp-scrollbar-hover-thumb-color: rgba(255, 200, 0, 0.6);
+  --jp-scrollbar-thumb-color: rgba(255, 200, 0, 0.4);
+  --jp-scrollbar-hover-thumb-color: rgba(239, 121, 47, 0.6);
   --jp-dialog-background: rgba(10, 17, 30, 0.75);
 
   /* ── Menüs ── */
@@ -84,43 +91,43 @@
 /* ── Aktiver Tab: Orange-Gold-Verlauf als Unterkante ── */
 .lm-TabBar .lm-TabBar-tab.lm-mod-current {
   border-bottom: 2px solid transparent;
-  border-image: linear-gradient(90deg, #ef792f, #ffc800) 1;
+  border-image: linear-gradient(90deg, #ffc800, #ef792f) 1;
 }
 
 /* ── Focus-Ring in Orange statt Blau ── */
 .lm-Button:focus-visible,
 .jp-InputArea-editor:focus-within {
-  outline: 1px solid rgba(239, 121, 47, 0.6);
+  outline: 1px solid rgba(255, 200, 0, 0.6);
 }
 
 /* ── Ausgewählte Zelle: dezenter Neon-Glow ── */
 .jp-Cell.jp-mod-selected .jp-InputArea-editor,
 .jp-Cell.jp-mod-active .jp-InputArea-editor {
-  box-shadow: 0 0 6px rgba(239, 121, 47, 0.35);
+  box-shadow: 0 0 6px rgba(255, 200, 0, 0.35);
 }
 
 /* ── Notebook-Auswahl (Mehrfachselektion) ── */
 .jp-Notebook .jp-Cell.jp-mod-selected {
-  background: rgba(239, 121, 47, 0.06);
+  background: rgba(255, 200, 0, 0.06);
 }
 
 /* ── Output-Bereiche leicht abheben ── */
 .jp-Cell .jp-CellOutputWrapper {
-  border-left: 2px solid rgba(239, 121, 47, 0.25);
+  border-left: 2px solid rgba(255, 200, 0, 0.25);
 }
 
 /* ── Buttons: Brand-Farben ── */
 .jp-ButtonMod .lm-Button,
 button.mod-active:not(.jp-mod-minimal) {
-  --brand: #ef792f;
+  --brand: #ffc800;
 }
 
 /* ── Command Palette ── */
 .jp-CommandPalette .jp-CommandPalette-item.jp-mod-active {
   background: linear-gradient(
     90deg,
-    rgba(239, 121, 47, 0.18),
-    rgba(255, 200, 0, 0.1)
+    rgba(255, 200, 0, 0.18),
+    rgba(239, 121, 47, 0.1)
   );
 }
 
@@ -137,29 +144,29 @@ button.mod-active:not(.jp-mod-minimal) {
 
 /* ── Selection-Highlight in der UI ── */
 ::selection {
-  background: rgba(239, 121, 47, 0.45);
+  background: rgba(255, 200, 0, 0.45);
   color: #fff;
 }
 
 /* ============================================================
    Code-Highlighting (CodeMirror / JupyterLab 4 Tokens)
-   Palette: Nachtblau-Grund · Orange #EF792F · Gold #FFC800
+   Palette: Nachtblau-Grund · Orange #ef792f · Gold #ffc800
    ============================================================ */
 
 .cm-s-jupyter .cm-content {
   color: #dde6f2; /* Basiscode: helles Blau-Weiß */
 }
 
-/* Keywords (if, for, def, import …): kräftiges Orange */
+/* Keywords (if, for, def, import …): kräftiges Gold */
 .cm-s-jupyter .cm-keyword {
-  color: #ef792f;
+  color: #ffc800;
   font-weight: 600;
 }
 
-/* Funktions-/Klassennamen: Gold */
+/* Funktions-/Klassennamen: Orange */
 .cm-s-jupyter .cm-def,
 .cm-s-jupyter .cm-variable-2 {
-  color: #ffc800;
+  color: #ef792f;
 }
 
 /* Strings: warmes Grün-Gold, damit sie nicht mit Keywords konkurrieren */
@@ -213,18 +220,18 @@ button.mod-active:not(.jp-mod-minimal) {
 }
 
 .cm-s-jupyter .cm-activeLineGutter {
-  background: rgba(239, 121, 47, 0.08);
+  background: rgba(255, 200, 0, 0.08);
 }
 
-/* Current-matching-bracket: gold-gerahmt */
+/* Current-matching-bracket: orange-gerahmt */
 .cm-s-jupyter .cm-matchingBracket {
-  outline: 1px solid rgba(255, 200, 0, 0.5);
+  outline: 1px solid rgba(239, 121, 47, 0.5);
 }
 
-/* Textauswahl im Editor: Brand-Orange */
+/* Textauswahl im Editor: Brand-Gold */
 .cm-s-jupyter .cm-selectionBackground,
 .cm-s-jupyter ::selection {
-  background: rgba(239, 121, 47, 0.35) !important;
+  background: rgba(255, 200, 0, 0.35) !important;
 }
 
 /* ── Pygments-Klassen (Markdown-Codeblöcke, Tracebacks) ── */
@@ -234,14 +241,14 @@ button.mod-active:not(.jp-mod-minimal) {
 }
 
 .rendered_html .highlight .k {
-  color: #ef792f;
+  color: #ffc800;
   font-weight: 600;
 } /* Keyword */
 .rendered_html .highlight .kd {
-  color: #ef792f;
+  color: #ffc800;
 } /* Declaration */
 .rendered_html .highlight .nf {
-  color: #ffc800;
+  color: #ef792f;
 } /* Function name */
 .rendered_html .highlight .nb {
   color: #6fd3c7;
