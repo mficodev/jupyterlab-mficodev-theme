@@ -168,11 +168,11 @@ all of MD as it is not optimized for dense, information rich UIs.
   --jp-content-heading-font-weight: 500;
 
   /* Defaults use Material Design specification */
-  --jp-content-font-color0: rgba(0, 0, 0, 1);
-  --jp-content-font-color1: rgba(0, 0, 0, 0.87);
-  --jp-content-font-color2: rgba(0, 0, 0, 0.54);
-  --jp-content-font-color3: rgba(0, 0, 0, 0.38);
-  --jp-content-link-color: var(--md-blue-700);
+  --jp-content-font-color0: #fff;
+  --jp-content-font-color1: #dde6f2;
+  --jp-content-font-color2: #b8c4d9;
+  --jp-content-font-color3: #8494b3;
+  --jp-content-link-color: #8cc2ff;
   --jp-content-font-family:
     -apple-system, blinkmacsystemfont, 'Segoe UI', helvetica, arial, sans-serif,
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
@@ -338,29 +338,29 @@ all of MD as it is not optimized for dense, information rich UIs.
 
   /* Code mirror specific styles */
 
-  --jp-mirror-editor-keyword-color: #008000;
-  --jp-mirror-editor-atom-color: #88f;
-  --jp-mirror-editor-number-color: #080;
-  --jp-mirror-editor-def-color: #00f;
-  --jp-mirror-editor-variable-color: var(--md-grey-900);
-  --jp-mirror-editor-variable-2-color: #05a;
-  --jp-mirror-editor-variable-3-color: #085;
-  --jp-mirror-editor-punctuation-color: #05a;
-  --jp-mirror-editor-property-color: #05a;
-  --jp-mirror-editor-operator-color: #a2f;
-  --jp-mirror-editor-comment-color: #408080;
-  --jp-mirror-editor-string-color: #ba2121;
-  --jp-mirror-editor-string-2-color: #708;
-  --jp-mirror-editor-meta-color: #a2f;
-  --jp-mirror-editor-qualifier-color: #555;
-  --jp-mirror-editor-builtin-color: #008000;
-  --jp-mirror-editor-bracket-color: #997;
-  --jp-mirror-editor-tag-color: #170;
-  --jp-mirror-editor-attribute-color: #00c;
-  --jp-mirror-editor-header-color: blue;
-  --jp-mirror-editor-quote-color: #090;
-  --jp-mirror-editor-link-color: #00c;
-  --jp-mirror-editor-error-color: #f00;
+  --jp-mirror-editor-keyword-color: #ef792f;
+  --jp-mirror-editor-atom-color: #6fd3c7;
+  --jp-mirror-editor-number-color: #ff9a4d;
+  --jp-mirror-editor-def-color: #ffc800;
+  --jp-mirror-editor-variable-color: #dde6f2;
+  --jp-mirror-editor-variable-2-color: #8cc2ff;
+  --jp-mirror-editor-variable-3-color: #a3d98a;
+  --jp-mirror-editor-punctuation-color: #b8c4d9;
+  --jp-mirror-editor-property-color: #8cc2ff;
+  --jp-mirror-editor-operator-color: #fff;
+  --jp-mirror-editor-comment-color: #5a6b8c;
+  --jp-mirror-editor-string-color: #a3d98a;
+  --jp-mirror-editor-string-2-color: #7bc9a3;
+  --jp-mirror-editor-meta-color: #8494b3;
+  --jp-mirror-editor-qualifier-color: #b8c4d9;
+  --jp-mirror-editor-builtin-color: #6fd3c7;
+  --jp-mirror-editor-bracket-color: #8494b3;
+  --jp-mirror-editor-tag-color: #a3d98a;
+  --jp-mirror-editor-attribute-color: #8cc2ff;
+  --jp-mirror-editor-header-color: #ef792f;
+  --jp-mirror-editor-quote-color: #a3d98a;
+  --jp-mirror-editor-link-color: #8cc2ff;
+  --jp-mirror-editor-error-color: #ff7b80;
   --jp-mirror-editor-hr-color: #999;
 
   /* User colors */
